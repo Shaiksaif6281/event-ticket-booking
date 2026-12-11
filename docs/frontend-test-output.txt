@@ -1,0 +1,102 @@
+ RUN  v2.1.8 /home/claude/event-ticket-booking/frontend
+      Coverage enabled with v8
+stderr | src/pages/EventsPage.test.tsx > EventsPage > shows upcoming events
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+ ✓ src/pages/EventsPage.test.tsx > EventsPage > shows upcoming events
+ ✓ src/pages/EventsPage.test.tsx > EventsPage > searches with the chosen filters
+ ✓ src/pages/EventsPage.test.tsx > EventsPage > says so when nothing matches
+ ✓ src/pages/EventsPage.test.tsx > EventsPage > books tickets and confirms with the updated seat count
+ ✓ src/pages/EventsPage.test.tsx > EventsPage > hides admin controls from regular users
+ ✓ src/pages/EventsPage.test.tsx > EventsPage > lets an admin add seats and delete events
+ ✓ src/components/EventTicket.test.tsx > EventTicket > shows the event's details
+ ✓ src/components/EventTicket.test.tsx > EventTicket > books the chosen number of tickets
+ ✓ src/components/EventTicket.test.tsx > EventTicket > does not let the ticket count go below 1 or above the seats available
+ ✓ src/components/EventTicket.test.tsx > EventTicket > disables booking when the event is sold out
+ ✓ src/components/EventTicket.test.tsx > EventTicket > disables booking when the event has already started
+ ✓ src/components/EventTicket.test.tsx > EventTicket > shows the server's error when booking fails
+ ✓ src/components/EventForm.test.tsx > EventForm > submits a new event with typed numbers and an ISO date 430ms
+ ✓ src/components/EventForm.test.tsx > EventForm > starts from the existing values when editing
+ ✓ src/components/EventForm.test.tsx > EventForm > shows the server's error, such as a duplicate code
+stderr | src/pages/LoginPage.test.tsx > LoginPage > logs in, remembers the session and goes to the events page
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+ ✓ src/pages/LoginPage.test.tsx > LoginPage > logs in, remembers the session and goes to the events page
+ ✓ src/pages/LoginPage.test.tsx > LoginPage > shows why login failed
+ ✓ src/api/client.test.ts > apiRequest > sends JSON with the bearer token and returns the parsed body
+ ✓ src/api/client.test.ts > apiRequest > returns undefined for 204 No Content
+ ✓ src/api/client.test.ts > apiRequest > throws an ApiError carrying the server's code and message
+ ✓ src/api/client.test.ts > apiRequest > explains when the server cannot be reached
+ ✓ src/components/BookingRow.test.tsx > BookingRow > shows the event, ticket count, total paid and status
+ ✓ src/components/BookingRow.test.tsx > BookingRow > cancels after the user confirms
+ ✓ src/components/BookingRow.test.tsx > BookingRow > has no cancel button for a cancelled booking
+ ✓ src/components/BookingRow.test.tsx > BookingRow > has no cancel button once the event has started
+stderr | src/pages/MyBookingsPage.test.tsx > MyBookingsPage > invites the user to browse events when there are no bookings
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+ ✓ src/pages/MyBookingsPage.test.tsx > MyBookingsPage > invites the user to browse events when there are no bookings
+ ✓ src/pages/MyBookingsPage.test.tsx > MyBookingsPage > cancels a booking and shows it as cancelled
+ ✓ src/components/SearchFilters.test.tsx > SearchFilters > applies the entered filters
+ ✓ src/components/SearchFilters.test.tsx > SearchFilters > clears every filter
+ ✓ src/lib/eventStatus.test.ts > event status helpers > knows when an event is sold out
+ ✓ src/lib/eventStatus.test.ts > event status helpers > treats an event as started at its exact start time
+ ✓ src/lib/eventStatus.test.ts > event status helpers > describes seat availability in words
+ ✓ src/lib/eventStatus.test.ts > event status helpers > allows cancelling only confirmed bookings for events that have not started
+stderr | src/components/ProtectedRoute.test.tsx > ProtectedRoute > sends signed-out visitors to the login page
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+ ✓ src/components/ProtectedRoute.test.tsx > ProtectedRoute > sends signed-out visitors to the login page
+ ✓ src/components/ProtectedRoute.test.tsx > ProtectedRoute > keeps regular users out of admin pages
+ ✓ src/components/ProtectedRoute.test.tsx > ProtectedRoute > lets admins into admin pages
+ ✓ src/lib/format.test.ts > formatPrice > formats rupees with Indian grouping
+ ✓ src/lib/format.test.ts > formatPrice > calls a zero price free
+ Test Files  11 passed (11)
+      Tests  38 passed (38)
+   Start at  11:09:50
+   Duration  11.03s (transform 244ms, setup 1.29s, collect 585ms, tests 2.30s, environment 3.66s, prepare 670ms)
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   85.66 |    92.09 |   70.88 |   85.66 |                   
+ src               |       0 |        0 |       0 |       0 |                   
+  App.tsx          |       0 |        0 |       0 |       0 | 1-46              
+ src/api           |   85.98 |     90.9 |   23.52 |   85.98 |                   
+  client.test.ts   |     100 |      100 |     100 |     100 |                   
+  client.ts        |     100 |    84.61 |     100 |     100 | 43-44             
+  endpoints.ts     |   51.61 |      100 |       0 |   51.61 | ...25,27,30,33,36 
+  types.ts         |     100 |      100 |     100 |     100 |                   
+ src/auth          |   81.81 |       80 |     100 |   81.81 |                   
+  AuthContext.tsx  |   81.81 |       80 |     100 |   81.81 | 21-22,35,39-44    
+ src/components    |   92.23 |    93.65 |   82.85 |   92.23 |                   
+  ...ntActions.tsx |   98.46 |    91.66 |   85.71 |   98.46 | 23                
+  ...gRow.test.tsx |     100 |      100 |     100 |     100 |                   
+  BookingRow.tsx   |   94.11 |    89.47 |      75 |   94.11 | 27,86-88          
+  CategoryTag.tsx  |     100 |      100 |     100 |     100 |                   
+  ErrorNote.tsx    |     100 |       80 |     100 |     100 | 11                
+  ...Form.test.tsx |     100 |      100 |     100 |     100 |                   
+  EventForm.tsx    |     100 |      100 |     100 |     100 |                   
+  ...cket.test.tsx |     100 |      100 |     100 |     100 |                   
+  EventTicket.tsx  |   96.87 |    95.65 |   66.66 |   96.87 | 94-96             
+  Field.tsx        |     100 |      100 |     100 |     100 |                   
+  Layout.tsx       |       0 |        0 |       0 |       0 | 1-59              
+  ...oute.test.tsx |     100 |      100 |     100 |     100 |                   
+  ...ctedRoute.tsx |     100 |      100 |     100 |     100 |                   
+  ...ters.test.tsx |     100 |      100 |     100 |     100 |                   
+  ...chFilters.tsx |     100 |    77.77 |      80 |     100 | 54-81             
+ src/lib           |     100 |      100 |     100 |     100 |                   
+  ...tatus.test.ts |     100 |      100 |     100 |     100 |                   
+  eventStatus.ts   |     100 |      100 |     100 |     100 |                   
+  format.test.ts   |     100 |      100 |     100 |     100 |                   
+  format.ts        |     100 |      100 |     100 |     100 |                   
+ src/pages         |    79.2 |    89.83 |      80 |    79.2 |                   
+  AuthLayout.tsx   |     100 |      100 |     100 |     100 |                   
+  ...ditorPage.tsx |       0 |        0 |       0 |       0 | 1-50              
+  ...Page.test.tsx |     100 |      100 |     100 |     100 |                   
+  EventsPage.tsx   |   96.42 |    93.75 |      80 |   96.42 | 26-28             
+  ...Page.test.tsx |     100 |      100 |     100 |     100 |                   
+  LoginPage.tsx    |     100 |       90 |     100 |     100 | 24                
+  ...Page.test.tsx |     100 |      100 |     100 |     100 |                   
+  ...kingsPage.tsx |      95 |    84.61 |     100 |      95 | 20-21             
+  RegisterPage.tsx |       0 |        0 |       0 |       0 | 1-59              
+-------------------|---------|----------|---------|---------|-------------------

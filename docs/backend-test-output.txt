@@ -1,0 +1,128 @@
+The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
+ RUN  v2.1.8 /home/claude/event-ticket-booking/backend
+      Coverage enabled with v8
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > books tickets, records the booking and decreases seats available 322ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > stores the booking against the user, event and booking time
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > allows booking every remaining seat
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects zero tickets and leaves seats unchanged 307ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects negative tickets and leaves seats unchanged
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects fractional tickets and leaves seats unchanged
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets as a string and leaves seats unchanged
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects no ticket count and leaves seats unchanged
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects more tickets than seats available and leaves seats unchanged 307ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking a sold-out event
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking an event whose start time has passed
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > never oversells when two bookings race for the last seats
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > returns 404 for an unknown event and 401 without a token
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > lists only the logged-in user's bookings, newest first
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > keeps the price paid even if the event price changes later
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > drops bookings for an event the admin deleted
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > requires authentication
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns its tickets to the event 301ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > only lets the user who made the booking cancel it
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel the same booking twice 305ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel once the event has started 303ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking
+ ✓ tests/eventManagement.test.ts > GET /api/events/:id > returns a single event
+ ✓ tests/eventManagement.test.ts > GET /api/events/:id > returns 404 for an unknown event
+ ✓ tests/eventManagement.test.ts > PUT /api/events/:id > lets an admin update some of an event's details
+ ✓ tests/eventManagement.test.ts > PUT /api/events/:id > allows an event to keep its own code
+ ✓ tests/eventManagement.test.ts > PUT /api/events/:id > rejects changing the code to one used by another event
+ ✓ tests/eventManagement.test.ts > PUT /api/events/:id > rejects an empty update and invalid values
+ ✓ tests/eventManagement.test.ts > PUT /api/events/:id > returns 404 for an unknown event and 403 for non-admins
+ ✓ tests/eventManagement.test.ts > DELETE /api/events/:id > lets an admin delete an event
+ ✓ tests/eventManagement.test.ts > DELETE /api/events/:id > returns 404 for an unknown event and 403 for non-admins
+ ✓ tests/eventManagement.test.ts > POST /api/events/:id/add-seats > adds seats to the event's availability
+ ✓ tests/eventManagement.test.ts > POST /api/events/:id/add-seats > rejects an invalid seat count of 0
+ ✓ tests/eventManagement.test.ts > POST /api/events/:id/add-seats > rejects an invalid seat count of -10
+ ✓ tests/eventManagement.test.ts > POST /api/events/:id/add-seats > rejects an invalid seat count of 2.5
+ ✓ tests/eventManagement.test.ts > POST /api/events/:id/add-seats > rejects an invalid seat count of ten
+ ✓ tests/eventManagement.test.ts > POST /api/events/:id/add-seats > is admin only and returns 404 for unknown events
+ ✓ tests/events.test.ts > Event endpoints are protected > rejects requests without a token
+ ✓ tests/events.test.ts > Event endpoints are protected > rejects requests with an invalid token
+ ✓ tests/events.test.ts > Event endpoints are protected > forbids regular users from creating events
+ ✓ tests/events.test.ts > POST /api/events > lets an admin create an event with all required details
+ ✓ tests/events.test.ts > POST /api/events > rejects a duplicate event code with a clear error
+ ✓ tests/events.test.ts > POST /api/events > treats event codes case-insensitively by storing them upper-case
+ ✓ tests/events.test.ts > POST /api/events > rejects an unknown category
+ ✓ tests/events.test.ts > POST /api/events > rejects a negative price
+ ✓ tests/events.test.ts > POST /api/events > rejects fractional seats
+ ✓ tests/events.test.ts > POST /api/events > rejects negative seats
+ ✓ tests/events.test.ts > POST /api/events > rejects an invalid date
+ ✓ tests/events.test.ts > POST /api/events > rejects a date in the past
+ ✓ tests/events.test.ts > POST /api/events > rejects a blank name
+ ✓ tests/events.test.ts > POST /api/events > rejects a missing code
+ ✓ tests/events.test.ts > GET /api/events > lists only upcoming events, soonest first
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > returns all upcoming events, soonest first, when no filters are given
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > matches part of the name, case-insensitively
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > matches part of the venue
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > filters by category
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > filters by date range (inclusive), and can reach past events when asked
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > includes events later on the 'to' day when only a date is given
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > filters by price range (inclusive)
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > combines filters
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > rejects invalid filters {"category":"picnic"}
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > rejects invalid filters {"from":"not-a-date"}
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > rejects invalid filters {"minPrice":"abc"}
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > rejects invalid filters {"minPrice":"500","maxPrice":"100"}
+ ✓ tests/eventSearch.test.ts > GET /api/events/search > rejects invalid filters {"from":"2030-05-01","to":"2030-04-01"}
+ ✓ tests/auth.test.ts > POST /api/auth/register > creates a user and returns a token without exposing the password
+ ✓ tests/auth.test.ts > POST /api/auth/register > stores the password hashed, never in plain text
+ ✓ tests/auth.test.ts > POST /api/auth/register > normalises the email so the same address cannot register twice in different case
+ ✓ tests/auth.test.ts > POST /api/auth/register > never lets a client register itself as an admin
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects missing name with a validation error
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects invalid email with a validation error
+ ✓ tests/auth.test.ts > POST /api/auth/register > rejects short password with a validation error
+ ✓ tests/auth.test.ts > POST /api/auth/login > returns a token for valid credentials
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects a wrong password with a generic message
+ ✓ tests/auth.test.ts > POST /api/auth/login > rejects an unknown email with the same generic message
+ ✓ tests/errorHandling.test.ts > error handling > returns a JSON 404 for unknown routes
+ ✓ tests/errorHandling.test.ts > error handling > returns 400 for a malformed JSON body
+ ✓ tests/errorHandling.test.ts > error handling > treats a non-numeric id as not found
+ ✓ tests/errorHandling.test.ts > error handling > hides unexpected errors behind a generic 500
+ ✓ tests/errorHandling.test.ts > error handling > rejects a token signed with a different secret
+ ✓ tests/adminSeeder.test.ts > ensureAdmin > creates an admin account that can log in and carries the admin role
+ ✓ tests/adminSeeder.test.ts > ensureAdmin > does nothing when the account already exists (safe to run on every start)
+ ✓ tests/health.test.ts > GET /api/health > reports that the API is up
+ Test Files  8 passed (8)
+      Tests  83 passed (83)
+   Start at  11:09:30
+   Duration  19.87s (transform 209ms, setup 0ms, collect 1.20s, tests 17.16s, environment 1ms, prepare 395ms)
+ % Coverage report from v8
+-------------------|---------|----------|---------|---------|-------------------
+File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+-------------------|---------|----------|---------|---------|-------------------
+All files          |   99.67 |    95.85 |   98.63 |   99.67 |                   
+ src               |     100 |      100 |      50 |     100 |                   
+  app.ts           |     100 |      100 |      50 |     100 |                   
+ src/db            |   83.33 |       50 |     100 |   83.33 |                   
+  database.ts      |   81.81 |       50 |     100 |   81.81 | 14-15             
+  schema.ts        |     100 |      100 |     100 |     100 |                   
+ src/errors        |     100 |      100 |     100 |     100 |                   
+  AppError.ts      |     100 |      100 |     100 |     100 |                   
+ src/middleware    |     100 |      100 |     100 |     100 |                   
+  auth.ts          |     100 |      100 |     100 |     100 |                   
+  errorHandler.ts  |     100 |      100 |     100 |     100 |                   
+ src/repositories  |     100 |    92.68 |     100 |     100 |                   
+  ...Repository.ts |     100 |    81.81 |     100 |     100 | 85,105            
+  ...Repository.ts |     100 |      100 |     100 |     100 |                   
+  ...Repository.ts |     100 |    85.71 |     100 |     100 | 37                
+ src/routes        |     100 |      100 |     100 |     100 |                   
+  authRoutes.ts    |     100 |      100 |     100 |     100 |                   
+  bookingRoutes.ts |     100 |      100 |     100 |     100 |                   
+  eventRoutes.ts   |     100 |      100 |     100 |     100 |                   
+ src/services      |     100 |    95.23 |     100 |     100 |                   
+  adminSeeder.ts   |     100 |      100 |     100 |     100 |                   
+  authService.ts   |     100 |      100 |     100 |     100 |                   
+  ...ingService.ts |     100 |       92 |     100 |     100 | 31,52             
+  eventService.ts  |     100 |    95.23 |     100 |     100 | 36                
+  tokenService.ts  |     100 |      100 |     100 |     100 |                   
+ src/types         |     100 |      100 |     100 |     100 |                   
+  domain.ts        |     100 |      100 |     100 |     100 |                   
+ src/validation    |     100 |    97.72 |     100 |     100 |                   
+  authSchemas.ts   |     100 |      100 |     100 |     100 |                   
+  ...ingSchemas.ts |     100 |      100 |     100 |     100 |                   
+  eventSchemas.ts  |     100 |    97.14 |     100 |     100 | 87                
+  params.ts        |     100 |      100 |     100 |     100 |                   
+  validate.ts      |     100 |      100 |     100 |     100 |                   
+-------------------|---------|----------|---------|---------|-------------------
