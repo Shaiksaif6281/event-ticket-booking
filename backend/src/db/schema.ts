@@ -20,4 +20,17 @@ CREATE TABLE IF NOT EXISTS events (
   created_at       TEXT    NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ', 'now'))
 );
 CREATE INDEX IF NOT EXISTS idx_events_date_time ON events (date_time);
+
+CREATE TABLE IF NOT EXISTS bookings (
+  id                INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id           INTEGER NOT NULL REFERENCES users (id) ON DELETE CASCADE,
+  event_id          INTEGER NOT NULL REFERENCES events (id) ON DELETE CASCADE,
+  tickets           INTEGER NOT NULL CHECK (tickets >= 1),
+  unit_price_cents  INTEGER NOT NULL,   -- ticket price at the moment of booking
+  total_cents       INTEGER NOT NULL,
+  status            TEXT    NOT NULL DEFAULT 'confirmed' CHECK (status IN ('confirmed', 'cancelled')),
+  booked_at         TEXT    NOT NULL,
+  cancelled_at      TEXT
+);
+CREATE INDEX IF NOT EXISTS idx_bookings_user ON bookings (user_id, booked_at);
 `;

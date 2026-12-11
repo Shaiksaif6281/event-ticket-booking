@@ -3,11 +3,14 @@ import cors from "cors";
 import { DB } from "./db/database";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 import { authenticate } from "./middleware/auth";
+import { BookingRepository } from "./repositories/bookingRepository";
 import { EventRepository } from "./repositories/eventRepository";
 import { UserRepository } from "./repositories/userRepository";
 import { authRoutes } from "./routes/authRoutes";
+import { bookingRoutes, eventBookingRoutes } from "./routes/bookingRoutes";
 import { eventRoutes } from "./routes/eventRoutes";
 import { AuthService } from "./services/authService";
+import { BookingService } from "./services/bookingService";
 import { EventService } from "./services/eventService";
 import { TokenService } from "./services/tokenService";
 import { Clock } from "./types/domain";
@@ -27,7 +30,9 @@ export function createApp(options: AppOptions): Express {
   const tokens = new TokenService(options.jwtSecret, options.jwtExpiresIn);
   const auth = new AuthService(users, tokens);
   const now: Clock = options.now ?? (() => new Date());
-  const eventService = new EventService(new EventRepository(options.db), now);
+  const eventRepository = new EventRepository(options.db);
+  const eventService = new EventService(eventRepository, now);
+  const bookingService = new BookingService(new BookingRepository(options.db), eventRepository, now);
   const requireAuth = authenticate(tokens);
 
   const app = express();
@@ -39,7 +44,8 @@ export function createApp(options: AppOptions): Express {
   });
 
   app.use("/api/auth", authRoutes(auth));
-  app.use("/api/events", requireAuth, eventRoutes(eventService));
+  app.use("/api/events", requireAuth, eventBookingRoutes(bookingService), eventRoutes(eventService));
+  app.use("/api/bookings", requireAuth, bookingRoutes(bookingService));
 
   app.use(notFoundHandler);
   app.use(errorHandler);

@@ -29,3 +29,22 @@ export interface Event {
 
 /** Returns the current time. Injected everywhere "now" matters so tests can control it. */
 export type Clock = () => Date;
+
+export type BookingStatus = "confirmed" | "cancelled";
+
+/** A booking as exposed by the API, with a summary of the booked event. */
+export interface Booking {
+  id: number;
+  tickets: number;
+  ticketPrice: number;
+  totalPrice: number;
+  status: BookingStatus;
+  bookedAt: string;
+  cancelledAt: string | null;
+  event: Pick<Event, "id" | "code" | "name" | "venue" | "category" | "dateTime">;
+}
+
+/** Internal view of a booking that also knows who owns it. */
+export interface BookingRecord extends Booking {
+  userId: number;
+}
