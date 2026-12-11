@@ -75,40 +75,59 @@ export class BookingRepository {
    * conditional (`seats_available >= tickets`), so even concurrent requests can
    * never push availability below zero. Returns undefined when seats ran out.
    */
-  createIfSeatsAvailable(booking: NewBooking): BookingRecord | undefined {
-    return this.db.transaction(() => {
-      const reserved = this.db
-        .prepare(
-          "UPDATE events SET seats_available = seats_available - @tickets WHERE id = @eventId AND seats_available >= @tickets",
-        )
-        .run(booking);
-      if (reserved.changes === 0) return undefined;
-      const result = this.db
-        .prepare(
-          `INSERT INTO bookings (user_id, event_id, tickets, unit_price_cents, total_cents, status, booked_at)
-           VALUES (@userId, @eventId, @tickets, @unitPriceCents, @totalCents, 'confirmed', @bookedAt)`,
-        )
-        .run({ ...booking, totalCents: booking.unitPriceCents * booking.tickets });
-      return this.findById(Number(result.lastInsertRowid));
-    })();
-  }
+  
+createIfSeatsAvailable(booking: NewBooking): BookingRecord | undefined {
+  return this.db.transaction(() => {
+    // Check whether this user already has a confirmed booking for this event.
+    const existing = this.db
+      .prepare(
+        `SELECT id, tickets
+         FROM bookings
+         WHERE user_id = @userId
+           AND event_id = @eventId
+           AND status = 'confirmed'`,
+      )
+      .get(booking) as { id: number; tickets: number } | undefined;
 
-  /**
-   * Marks a confirmed booking as cancelled and returns its seats in one transaction.
-   * Returns undefined if the booking was not in the confirmed state any more.
-   */
-  cancelIfConfirmed(id: number, cancelledAt: string): BookingRecord | undefined {
-    return this.db.transaction(() => {
-      const updated = this.db
-        .prepare("UPDATE bookings SET status = 'cancelled', cancelled_at = ? WHERE id = ? AND status = 'confirmed'")
-        .run(cancelledAt, id);
-      if (updated.changes === 0) return undefined;
+    // Reserve the requested seats.
+    const reserved = this.db
+      .prepare(
+        "UPDATE events SET seats_available = seats_available - @tickets WHERE id = @eventId AND seats_available >= @tickets",
+      )
+      .run(booking);
+
+    if (reserved.changes === 0) return undefined;
+
+    if (existing) {
+      // Add tickets to the existing booking.
       this.db
         .prepare(
-          "UPDATE events SET seats_available = seats_available + (SELECT tickets FROM bookings WHERE id = ?) WHERE id = (SELECT event_id FROM bookings WHERE id = ?)",
+          `UPDATE bookings
+           SET tickets = tickets + @tickets,
+               total_cents = total_cents + @totalCents
+           WHERE id = @id`,
         )
-        .run(id, id);
-      return this.findById(id);
-    })();
-  }
+        .run({
+          id: existing.id,
+          tickets: booking.tickets,
+          totalCents: booking.unitPriceCents * booking.tickets,
+        });
+
+      return this.findById(existing.id);
+    }
+
+    // Create a new booking if one does not already exist.
+    const result = this.db
+      .prepare(
+        `INSERT INTO bookings (user_id, event_id, tickets, unit_price_cents, total_cents, status, booked_at)
+         VALUES (@userId, @eventId, @tickets, @unitPriceCents, @totalCents, 'confirmed', @bookedAt)`,
+      )
+      .run({
+        ...booking,
+        totalCents: booking.unitPriceCents * booking.tickets,
+      });
+
+    return this.findById(Number(result.lastInsertRowid));
+  })();
+}
 }
