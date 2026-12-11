@@ -1,13 +1,13 @@
 import { ConflictError, NotFoundError, ValidationError } from "../errors/AppError";
 import { EventRepository } from "../repositories/eventRepository";
-import { Event } from "../types/domain";
+import { Clock, Event } from "../types/domain";
 import { EventInput, EventSearch, EventUpdate } from "../validation/eventSchemas";
 
 /** Business rules for managing events (unique codes, no events scheduled in the past). */
 export class EventService {
   constructor(
     private readonly events: EventRepository,
-    private readonly now: () => Date,
+    private readonly now: Clock,
   ) {}
 
   listUpcoming(): Event[] {

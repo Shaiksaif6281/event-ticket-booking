@@ -26,3 +26,6 @@ export interface Event {
   ticketPrice: number;
   seatsAvailable: number;
 }
+
+/** Returns the current time. Injected everywhere "now" matters so tests can control it. */
+export type Clock = () => Date;
