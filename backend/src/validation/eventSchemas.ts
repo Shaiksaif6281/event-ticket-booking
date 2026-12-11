@@ -27,3 +27,70 @@ export const eventFields = {
 export const createEventSchema = z.object(eventFields);
 
 export type EventInput = z.infer<typeof createEventSchema>;
+
+export const updateEventSchema = z
+  .object(eventFields)
+  .partial()
+  .strict()
+  .refine((value) => Object.keys(value).length > 0, "Provide at least one field to update");
+
+export type EventUpdate = z.infer<typeof updateEventSchema>;
+
+export const addSeatsSchema = z.object({
+  seats: z.number({ invalid_type_error: "seats must be a number" }).int("seats must be a whole number").min(1, "seats must be at least 1"),
+});
+
+const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;
+
+/** Query-string number: "" or missing means "no filter". */
+const optionalAmount = z
+  .string()
+  .optional()
+  .transform((v, ctx) => {
+    if (v === undefined || v.trim() === "") return undefined;
+    const n = Number(v);
+    if (!Number.isFinite(n) || n < 0) {
+      ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Must be a non-negative number" });
+      return z.NEVER;
+    }
+    return n;
+  });
+
+/** Query-string date. A plain "YYYY-MM-DD" means the start (or end) of that day in UTC. */
+const optionalDate = (endOfDay: boolean) =>
+  z
+    .string()
+    .optional()
+    .transform((v, ctx) => {
+      if (v === undefined || v.trim() === "") return undefined;
+      const iso = DATE_ONLY.test(v) ? `${v}T${endOfDay ? "23:59:59.999" : "00:00:00.000"}Z` : v;
+      const time = Date.parse(iso);
+      if (Number.isNaN(time)) {
+        ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Must be a valid date" });
+        return z.NEVER;
+      }
+      return new Date(time).toISOString();
+    });
+
+const optionalText = z
+  .string()
+  .optional()
+  .transform((v) => (v && v.trim() ? v.trim() : undefined));
+
+export const searchEventsSchema = z
+  .object({
+    name: optionalText,
+    venue: optionalText,
+    category: z.preprocess((v) => (v === "" ? undefined : v), eventFields.category.optional()),
+    from: optionalDate(false),
+    to: optionalDate(true),
+    minPrice: optionalAmount,
+    maxPrice: optionalAmount,
+  })
+  .refine((q) => q.minPrice === undefined || q.maxPrice === undefined || q.minPrice <= q.maxPrice, {
+    message: "minPrice cannot be greater than maxPrice",
+    path: ["minPrice"],
+  })
+  .refine((q) => !q.from || !q.to || q.from <= q.to, { message: "from cannot be after to", path: ["from"] });
+
+export type EventSearch = z.infer<typeof searchEventsSchema>;
