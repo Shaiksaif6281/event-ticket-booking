@@ -21,7 +21,8 @@ export const api = {
   searchEvents: (token: string, filters: EventFilters) =>
     apiRequest<EventItem[]>(`/api/events/search${toQuery(filters)}`, { token }),
   getEvent: (token: string, id: number) => apiRequest<EventItem>(`/api/events/${id}`, { token }),
-  createEvent: (token: string, body: EventInput) => apiRequest<EventItem>("/api/events", { method: "POST", body, token }),
+  createEvent: (token: string, body: EventInput) =>
+    apiRequest<EventItem>("/api/events", { method: "POST", body, token }),
   updateEvent: (token: string, id: number, body: Partial<EventInput>) =>
     apiRequest<EventItem>(`/api/events/${id}`, { method: "PUT", body, token }),
   deleteEvent: (token: string, id: number) => apiRequest<void>(`/api/events/${id}`, { method: "DELETE", token }),

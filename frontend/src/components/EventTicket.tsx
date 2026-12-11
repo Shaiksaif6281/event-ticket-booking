@@ -47,7 +47,7 @@ export function EventTicket({ event, now = new Date(), onBook, adminActions }: P
 
   return (
     <article className={`ticket flex ${bookable ? "" : "ticket--muted"}`}>
-      <div className="ticket-stub flex w-24 shrink-0 flex-col items-center justify-center px-2 py-5 text-center sm:w-28">
+      <div className="ticket-stub flex shrink-0 flex-col items-center justify-center px-2 py-5 text-center sm:w-28">
         <span className="text-xs font-semibold text-ink-mute">{when.weekday}</span>
         <span className="font-display text-5xl font-extrabold leading-none text-ink">{when.day}</span>
         <span className="font-display text-base font-bold text-ink">{when.month}</span>
@@ -75,7 +75,13 @@ export function EventTicket({ event, now = new Date(), onBook, adminActions }: P
           {bookable ? (
             <div className="flex items-center gap-2">
               <div className="flex items-center rounded-full border border-ink/15 bg-white">
-                <button type="button" className="stepper-btn" aria-label="Remove a ticket" onClick={() => change(-1)} disabled={tickets <= 1 || busy}>
+                <button
+                  type="button"
+                  className="stepper-btn"
+                  aria-label="Remove a ticket"
+                  onClick={() => change(-1)}
+                  disabled={tickets <= 1 || busy}
+                >
                   −
                 </button>
                 <input
@@ -90,7 +96,13 @@ export function EventTicket({ event, now = new Date(), onBook, adminActions }: P
                   }}
                   className="w-10 bg-transparent text-center font-semibold text-ink [appearance:textfield] focus:outline-none [&::-webkit-inner-spin-button]:appearance-none"
                 />
-                <button type="button" className="stepper-btn" aria-label="Add a ticket" onClick={() => change(1)} disabled={tickets >= max || busy}>
+                <button
+                  type="button"
+                  className="stepper-btn"
+                  aria-label="Add a ticket"
+                  onClick={() => change(1)}
+                  disabled={tickets >= max || busy}
+                >
                   +
                 </button>
               </div>

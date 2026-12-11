@@ -44,7 +44,9 @@ export function BookingRow({ booking, now = new Date(), onCancel }: Props) {
               {cancelled ? "Cancelled" : "Confirmed"}
             </span>
           </div>
-          <h3 className={`mt-2 font-display text-lg font-bold text-ink ${cancelled ? "line-through decoration-1" : ""}`}>
+          <h3
+            className={`mt-2 font-display text-lg font-bold text-ink ${cancelled ? "line-through decoration-1" : ""}`}
+          >
             {booking.event.name}
           </h3>
           <p className="text-sm text-ink-soft">

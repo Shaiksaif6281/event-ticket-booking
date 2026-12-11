@@ -51,7 +51,10 @@ describe("PUT /api/events/:id", () => {
 
   it("rejects changing the code to one used by another event", async () => {
     const { app, admin, event } = await setup();
-    await request(app).post("/api/events").set(bearer(admin)).send(eventPayload({ code: "JAZZ-1" }));
+    await request(app)
+      .post("/api/events")
+      .set(bearer(admin))
+      .send(eventPayload({ code: "JAZZ-1" }));
 
     const res = await request(app).put(`/api/events/${event.id}`).set(bearer(admin)).send({ code: "jazz-1" });
 

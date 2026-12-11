@@ -12,6 +12,8 @@ const STYLES: Record<Category, string> = {
 
 export function CategoryTag({ category }: { category: Category }) {
   return (
-    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${STYLES[category]}`}>{category}</span>
+    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold capitalize ${STYLES[category]}`}>
+      {category}
+    </span>
   );
 }

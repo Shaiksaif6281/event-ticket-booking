@@ -31,6 +31,14 @@ describe("SearchFilters", () => {
     await userEvent.click(screen.getByRole("button", { name: "Clear filters" }));
 
     expect(screen.getByLabelText("Event name")).toHaveValue("");
-    expect(onSearch).toHaveBeenLastCalledWith({ name: "", venue: "", category: "", from: "", to: "", minPrice: "", maxPrice: "" });
+    expect(onSearch).toHaveBeenLastCalledWith({
+      name: "",
+      venue: "",
+      category: "",
+      from: "",
+      to: "",
+      minPrice: "",
+      maxPrice: "",
+    });
   });
 });

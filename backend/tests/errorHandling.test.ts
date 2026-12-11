@@ -16,10 +16,7 @@ describe("error handling", () => {
   it("returns 400 for a malformed JSON body", async () => {
     const { app } = createTestContext();
 
-    const res = await request(app)
-      .post("/api/auth/login")
-      .set("Content-Type", "application/json")
-      .send('{"email": ');
+    const res = await request(app).post("/api/auth/login").set("Content-Type", "application/json").send('{"email": ');
 
     expect(res.status).toBe(400);
     expect(res.body.error.message).toBe("Malformed JSON body");

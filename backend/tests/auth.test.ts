@@ -43,7 +43,9 @@ describe("POST /api/auth/register", () => {
   it("never lets a client register itself as an admin", async () => {
     const { app } = createTestContext();
 
-    const res = await request(app).post("/api/auth/register").send({ ...validUser, role: "admin" });
+    const res = await request(app)
+      .post("/api/auth/register")
+      .send({ ...validUser, role: "admin" });
 
     expect(res.status).toBe(201);
     expect(res.body.user.role).toBe("user");
@@ -82,9 +84,7 @@ describe("POST /api/auth/login", () => {
     const { app } = createTestContext();
     await request(app).post("/api/auth/register").send(validUser);
 
-    const res = await request(app)
-      .post("/api/auth/login")
-      .send({ email: validUser.email, password: "wrong-password" });
+    const res = await request(app).post("/api/auth/login").send({ email: validUser.email, password: "wrong-password" });
 
     expect(res.status).toBe(401);
     expect(res.body.error.message).toBe("Invalid email or password");

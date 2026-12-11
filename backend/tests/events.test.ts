@@ -68,7 +68,10 @@ describe("POST /api/events", () => {
   it("treats event codes case-insensitively by storing them upper-case", async () => {
     const { app, loginAsAdmin } = createTestContext();
     const token = await loginAsAdmin();
-    await request(app).post("/api/events").set(bearer(token)).send(eventPayload({ code: "rock-2030" }));
+    await request(app)
+      .post("/api/events")
+      .set(bearer(token))
+      .send(eventPayload({ code: "rock-2030" }));
 
     const res = await request(app).post("/api/events").set(bearer(token)).send(eventPayload());
 

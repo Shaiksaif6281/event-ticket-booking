@@ -37,7 +37,10 @@ export const updateEventSchema = z
 export type EventUpdate = z.infer<typeof updateEventSchema>;
 
 export const addSeatsSchema = z.object({
-  seats: z.number({ invalid_type_error: "seats must be a number" }).int("seats must be a whole number").min(1, "seats must be at least 1"),
+  seats: z
+    .number({ invalid_type_error: "seats must be a number" })
+    .int("seats must be a whole number")
+    .min(1, "seats must be at least 1"),
 });
 
 const DATE_ONLY = /^\d{4}-\d{2}-\d{2}$/;

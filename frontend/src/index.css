@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-marigold-deep;
+  }
+}
+
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-ink/15 bg-white px-3 py-2 text-ink placeholder:text-ink-mute/70 focus:border-ink/40 focus:outline-none focus:ring-2 focus:ring-marigold/50 h-[42px];
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center rounded-full bg-marigold px-5 py-2 font-semibold text-ink transition-colors hover:bg-marigold-deep disabled:cursor-not-allowed disabled:bg-paper-deep disabled:text-ink-mute;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center rounded-full border border-ink/15 bg-white px-4 py-1.5 text-sm font-semibold text-ink hover:border-ink/40 disabled:opacity-50;
+  }
+  .btn-danger {
+    @apply inline-flex items-center justify-center rounded-full bg-rose px-4 py-1.5 text-sm font-semibold text-white hover:bg-rose/90 disabled:opacity-50;
+  }
+  .stepper-btn {
+    @apply h-9 w-9 rounded-full text-lg font-bold text-ink hover:bg-paper disabled:text-ink-mute/40 disabled:hover:bg-transparent;
+  }
+  .page {
+    @apply mx-auto max-w-6xl px-4 sm:px-6;
+  }
+  .link {
+    @apply font-semibold text-ink underline decoration-marigold decoration-2 underline-offset-4 hover:decoration-marigold-deep;
+  }
+
+  /*
+   * The signature element: each event is an admission ticket. The stub is
+   * separated by a perforated line, with half-circle notches cut out of the
+   * ticket's top and bottom edges where the perforation meets them.
+   */
+  .ticket {
+    --notch: 11px;
+    --stub: 6rem;
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow:
+      0 1px 0 rgba(20, 33, 61, 0.1),
+      0 8px 18px rgba(20, 33, 61, 0.06);
+  }
+  /* Half-circle notches punched where the perforation meets the edges. */
+  .ticket::before,
+  .ticket::after {
+    content: "";
+    position: absolute;
+    left: var(--stub);
+    width: calc(var(--notch) * 2);
+    height: calc(var(--notch) * 2);
+    border-radius: 9999px;
+    background: theme("colors.paper.DEFAULT");
+    transform: translateX(-50%);
+    z-index: 1;
+  }
+  .ticket::before {
+    top: calc(var(--notch) * -1);
+  }
+  .ticket::after {
+    bottom: calc(var(--notch) * -1);
+  }
+  .ticket-stub {
+    position: relative;
+    width: var(--stub);
+    background: theme("colors.marigold.pale");
+  }
+  .ticket-stub::after {
+    content: "";
+    position: absolute;
+    top: 16px;
+    bottom: 16px;
+    right: -1px;
+    border-right: 2px dashed rgba(20, 33, 61, 0.22);
+  }
+  .ticket--muted .ticket-stub {
+    background: theme("colors.paper.deep");
+  }
+  @media (min-width: 640px) {
+    .ticket {
+      --stub: 7rem;
+    }
+  }
+
+  .ticket-hero {
+    display: flex;
+    border-radius: 22px;
+    background: theme("colors.marigold.DEFAULT");
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.35);
+  }
+  .ticket-hero__body {
+    flex: 1;
+    padding: 2rem;
+    border-right: 3px dashed rgba(20, 33, 61, 0.3);
+  }
+  .ticket-hero__stub {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

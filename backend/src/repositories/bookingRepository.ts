@@ -78,7 +78,9 @@ export class BookingRepository {
   createIfSeatsAvailable(booking: NewBooking): BookingRecord | undefined {
     return this.db.transaction(() => {
       const reserved = this.db
-        .prepare("UPDATE events SET seats_available = seats_available - @tickets WHERE id = @eventId AND seats_available >= @tickets")
+        .prepare(
+          "UPDATE events SET seats_available = seats_available - @tickets WHERE id = @eventId AND seats_available >= @tickets",
+        )
         .run(booking);
       if (reserved.changes === 0) return undefined;
       const result = this.db
@@ -102,7 +104,9 @@ export class BookingRepository {
         .run(cancelledAt, id);
       if (updated.changes === 0) return undefined;
       this.db
-        .prepare("UPDATE events SET seats_available = seats_available + (SELECT tickets FROM bookings WHERE id = ?) WHERE id = (SELECT event_id FROM bookings WHERE id = ?)")
+        .prepare(
+          "UPDATE events SET seats_available = seats_available + (SELECT tickets FROM bookings WHERE id = ?) WHERE id = (SELECT event_id FROM bookings WHERE id = ?)",
+        )
         .run(id, id);
       return this.findById(id);
     })();

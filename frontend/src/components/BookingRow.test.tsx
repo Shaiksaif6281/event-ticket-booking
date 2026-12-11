@@ -25,7 +25,13 @@ describe("BookingRow", () => {
   });
 
   it("has no cancel button for a cancelled booking", () => {
-    render(<BookingRow booking={makeBooking({ status: "cancelled", cancelledAt: "2029-12-21T08:00:00.000Z" })} now={NOW} onCancel={vi.fn()} />);
+    render(
+      <BookingRow
+        booking={makeBooking({ status: "cancelled", cancelledAt: "2029-12-21T08:00:00.000Z" })}
+        now={NOW}
+        onCancel={vi.fn()}
+      />,
+    );
 
     expect(screen.getByText("Cancelled")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Cancel booking" })).not.toBeInTheDocument();

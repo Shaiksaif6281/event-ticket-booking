@@ -11,7 +11,7 @@ export function AuthLayout({ title, intro, children }: { title: string; intro: s
         </Link>
         <div className="ticket-hero max-w-md rotate-[-4deg]">
           <div className="ticket-hero__body">
-            <p className="text-sm text-ink-mute">Admit one</p>
+            <p className="text-sm font-semibold text-ink-soft">Admit one</p>
             <p className="font-display text-4xl font-extrabold leading-tight text-ink">
               Concerts, matches, plays and talks near you.
             </p>
@@ -21,7 +21,9 @@ export function AuthLayout({ title, intro, children }: { title: string; intro: s
             <span className="text-xs text-ink-soft">seat</span>
           </div>
         </div>
-        <p className="max-w-sm text-sm text-paper/70">Pick your seats in a few taps and keep every booking in one place.</p>
+        <p className="max-w-sm text-sm text-paper/70">
+          Pick your seats in a few taps and keep every booking in one place.
+        </p>
       </aside>
       <main className="flex items-center justify-center px-4 py-12 sm:px-8">
         <div className="w-full max-w-sm">

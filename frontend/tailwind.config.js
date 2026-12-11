@@ -11,8 +11,8 @@ export default {
         rose: { DEFAULT: "#C2414B", pale: "#F6DADC" },
       },
       fontFamily: {
-        display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
-        sans: ["Figtree", "system-ui", "sans-serif"],
+        display: ['"Bricolage Grotesque Variable"', "system-ui", "sans-serif"],
+        sans: ["Figtree Variable", "system-ui", "sans-serif"],
       },
     },
   },

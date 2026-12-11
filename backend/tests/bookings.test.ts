@@ -9,7 +9,10 @@ async function setup(eventOverrides: Record<string, unknown> = {}) {
   const created = await request(ctx.app).post("/api/events").set(bearer(admin)).send(eventPayload(eventOverrides));
   const event = created.body;
   const book = (token: string, body: unknown, eventId = event.id) =>
-    request(ctx.app).post(`/api/events/${eventId}/book`).set(bearer(token)).send(body as object);
+    request(ctx.app)
+      .post(`/api/events/${eventId}/book`)
+      .set(bearer(token))
+      .send(body as object);
   const seats = async () =>
     (await request(ctx.app).get(`/api/events/${event.id}`).set(bearer(admin))).body.seatsAvailable as number;
   const myBookings = (token: string) => request(ctx.app).get("/api/bookings/me").set(bearer(token));

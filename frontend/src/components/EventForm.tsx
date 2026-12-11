@@ -55,7 +55,14 @@ export function EventForm({ initial, submitLabel, onSubmit }: Props) {
 
   return (
     <form onSubmit={submit} className="grid gap-4 sm:grid-cols-2">
-      <Field label="Event code" required placeholder="IPL-MI-CSK" hint="Unique. Letters, numbers, - and _." value={form.code} onChange={set("code")} />
+      <Field
+        label="Event code"
+        required
+        placeholder="IPL-MI-CSK"
+        hint="Unique. Letters, numbers, - and _."
+        value={form.code}
+        onChange={set("code")}
+      />
       <SelectField label="Category" value={form.category} onChange={set("category")}>
         {CATEGORIES.map((c) => (
           <option key={c} value={c}>
@@ -66,8 +73,24 @@ export function EventForm({ initial, submitLabel, onSubmit }: Props) {
       <Field label="Name" required className="sm:col-span-2" value={form.name} onChange={set("name")} />
       <Field label="Venue" required className="sm:col-span-2" value={form.venue} onChange={set("venue")} />
       <Field label="Date and time" type="datetime-local" required value={form.dateTime} onChange={set("dateTime")} />
-      <Field label="Ticket price (₹)" type="number" min={0} step="0.01" required value={form.ticketPrice} onChange={set("ticketPrice")} />
-      <Field label="Seats available" type="number" min={0} step={1} required value={form.seatsAvailable} onChange={set("seatsAvailable")} />
+      <Field
+        label="Ticket price (₹)"
+        type="number"
+        min={0}
+        step="0.01"
+        required
+        value={form.ticketPrice}
+        onChange={set("ticketPrice")}
+      />
+      <Field
+        label="Seats available"
+        type="number"
+        min={0}
+        step={1}
+        required
+        value={form.seatsAvailable}
+        onChange={set("seatsAvailable")}
+      />
       <div className="sm:col-span-2">
         <ErrorNote message={error} />
       </div>

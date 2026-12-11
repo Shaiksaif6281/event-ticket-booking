@@ -5,11 +5,46 @@ async function seeded() {
   const ctx = createTestContext();
   const admin = await ctx.loginAsAdmin();
   const events = [
-    { code: "ROCK", name: "Rock Night", venue: "Palace Grounds, Bengaluru", category: "concert", dateTime: "2030-02-01T18:00:00.000Z", ticketPrice: 1500 },
-    { code: "JS-CONF", name: "JSConf India", venue: "HICC, Hyderabad", category: "conference", dateTime: "2030-03-10T04:00:00.000Z", ticketPrice: 4000 },
-    { code: "IPL-1", name: "Mumbai vs Chennai", venue: "Wankhede, Mumbai", category: "sports", dateTime: "2030-04-05T14:00:00.000Z", ticketPrice: 800 },
-    { code: "HAMLET", name: "Hamlet", venue: "Prithvi Theatre, Mumbai", category: "theatre", dateTime: "2030-01-20T13:30:00.000Z", ticketPrice: 600 },
-    { code: "OLD", name: "Old Rock Show", venue: "Palace Grounds, Bengaluru", category: "concert", dateTime: "2030-01-02T18:00:00.000Z", ticketPrice: 900 },
+    {
+      code: "ROCK",
+      name: "Rock Night",
+      venue: "Palace Grounds, Bengaluru",
+      category: "concert",
+      dateTime: "2030-02-01T18:00:00.000Z",
+      ticketPrice: 1500,
+    },
+    {
+      code: "JS-CONF",
+      name: "JSConf India",
+      venue: "HICC, Hyderabad",
+      category: "conference",
+      dateTime: "2030-03-10T04:00:00.000Z",
+      ticketPrice: 4000,
+    },
+    {
+      code: "IPL-1",
+      name: "Mumbai vs Chennai",
+      venue: "Wankhede, Mumbai",
+      category: "sports",
+      dateTime: "2030-04-05T14:00:00.000Z",
+      ticketPrice: 800,
+    },
+    {
+      code: "HAMLET",
+      name: "Hamlet",
+      venue: "Prithvi Theatre, Mumbai",
+      category: "theatre",
+      dateTime: "2030-01-20T13:30:00.000Z",
+      ticketPrice: 600,
+    },
+    {
+      code: "OLD",
+      name: "Old Rock Show",
+      venue: "Palace Grounds, Bengaluru",
+      category: "concert",
+      dateTime: "2030-01-02T18:00:00.000Z",
+      ticketPrice: 900,
+    },
   ];
   for (const e of events) {
     await request(ctx.app).post("/api/events").set(bearer(admin)).send(eventPayload(e));
@@ -19,7 +54,11 @@ async function seeded() {
   const { token } = await ctx.registerUser();
   const search = async (query: Record<string, string>) => {
     const res = await request(ctx.app).get("/api/events/search").query(query).set(bearer(token));
-    return { status: res.status, body: res.body, codes: Array.isArray(res.body) ? res.body.map((e: { code: string }) => e.code) : [] };
+    return {
+      status: res.status,
+      body: res.body,
+      codes: Array.isArray(res.body) ? res.body.map((e: { code: string }) => e.code) : [],
+    };
   };
   return { search };
 }

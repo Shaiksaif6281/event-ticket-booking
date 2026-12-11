@@ -32,7 +32,14 @@ export function LoginPage() {
   return (
     <AuthLayout title="Log in" intro="Welcome back. Your tickets are waiting.">
       <form onSubmit={submit} className="space-y-4">
-        <Field label="Email" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+        <Field
+          label="Email"
+          type="email"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
         <Field
           label="Password"
           type="password"

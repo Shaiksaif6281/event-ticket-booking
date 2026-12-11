@@ -42,7 +42,11 @@ export class BookingService {
     if (booking.userId !== userId) throw new ForbiddenError("You can only cancel your own bookings");
     if (booking.status === "cancelled") throw this.alreadyCancelled();
     const now = this.now();
-    this.assertNotStarted(booking.event.dateTime, now, "This event has already started, so the booking can no longer be cancelled");
+    this.assertNotStarted(
+      booking.event.dateTime,
+      now,
+      "This event has already started, so the booking can no longer be cancelled",
+    );
 
     const cancelled = this.bookings.cancelIfConfirmed(bookingId, now.toISOString());
     if (!cancelled) throw this.alreadyCancelled();
