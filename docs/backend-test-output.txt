@@ -1,27 +1,26 @@
-The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troubleshooting.html#vite-cjs-node-api-deprecated for more details.
  RUN  v2.1.8 /home/claude/event-ticket-booking/backend
       Coverage enabled with v8
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > books tickets, records the booking and decreases seats available 322ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > books tickets, records the booking and decreases seats available 325ms
  ✓ tests/bookings.test.ts > POST /api/events/:id/book > stores the booking against the user, event and booking time
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > allows booking every remaining seat
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects zero tickets and leaves seats unchanged 307ms
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects negative tickets and leaves seats unchanged
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > allows booking every remaining seat 320ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects zero tickets and leaves seats unchanged 325ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects negative tickets and leaves seats unchanged 326ms
  ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects fractional tickets and leaves seats unchanged
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets as a string and leaves seats unchanged
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects no ticket count and leaves seats unchanged
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects more tickets than seats available and leaves seats unchanged 307ms
- ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking a sold-out event
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects tickets as a string and leaves seats unchanged 369ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects no ticket count and leaves seats unchanged 401ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects more tickets than seats available and leaves seats unchanged 403ms
+ ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking a sold-out event 330ms
  ✓ tests/bookings.test.ts > POST /api/events/:id/book > rejects booking an event whose start time has passed
  ✓ tests/bookings.test.ts > POST /api/events/:id/book > never oversells when two bookings race for the last seats
  ✓ tests/bookings.test.ts > POST /api/events/:id/book > returns 404 for an unknown event and 401 without a token
  ✓ tests/bookings.test.ts > GET /api/bookings/me > lists only the logged-in user's bookings, newest first
- ✓ tests/bookings.test.ts > GET /api/bookings/me > keeps the price paid even if the event price changes later
+ ✓ tests/bookings.test.ts > GET /api/bookings/me > keeps the price paid even if the event price changes later 301ms
  ✓ tests/bookings.test.ts > GET /api/bookings/me > drops bookings for an event the admin deleted
  ✓ tests/bookings.test.ts > GET /api/bookings/me > requires authentication
- ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns its tickets to the event 301ms
- ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > only lets the user who made the booking cancel it
- ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel the same booking twice 305ms
- ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel once the event has started 303ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cancels the booking and returns its tickets to the event
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > only lets the user who made the booking cancel it 300ms
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel the same booking twice
+ ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > cannot cancel once the event has started 308ms
  ✓ tests/bookings.test.ts > POST /api/bookings/:id/cancel > returns 404 for an unknown booking
  ✓ tests/eventManagement.test.ts > GET /api/events/:id > returns a single event
  ✓ tests/eventManagement.test.ts > GET /api/events/:id > returns 404 for an unknown event
@@ -86,8 +85,8 @@ The CJS build of Vite's Node API is deprecated. See https://vite.dev/guide/troub
  ✓ tests/health.test.ts > GET /api/health > reports that the API is up
  Test Files  8 passed (8)
       Tests  83 passed (83)
-   Start at  11:09:30
-   Duration  19.87s (transform 209ms, setup 0ms, collect 1.20s, tests 17.16s, environment 1ms, prepare 395ms)
+   Start at  11:10:26
+   Duration  20.37s (transform 226ms, setup 0ms, collect 1.28s, tests 17.46s, environment 1ms, prepare 421ms)
  % Coverage report from v8
 -------------------|---------|----------|---------|---------|-------------------
 File               | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 

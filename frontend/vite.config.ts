@@ -17,7 +17,7 @@ export default defineConfig({
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],
-      exclude: ["src/main.tsx", "src/test/**", "src/**/*.d.ts"],
+      exclude: ["src/main.tsx", "src/test/**", "src/**/*.d.ts", "src/**/*.test.{ts,tsx}"],
       reporter: ["text", "html", "json-summary"],
     },
   },
